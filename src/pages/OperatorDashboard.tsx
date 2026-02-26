@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { LayoutDashboard, PackagePlus, Users, MessageSquare, TrendingUp, IndianRupee, Sparkles, Bell, Search, ChevronDown, ArrowUpRight, Plus, Filter, MoreVertical, Mail, Phone, Calendar, MapPin, Eye, Edit, Trash2, BarChart3, PieChart } from 'lucide-react';
+import { LayoutDashboard, PackagePlus, Users, MessageSquare, TrendingUp, IndianRupee, Sparkles, Bell, Search, ChevronDown, ArrowUpRight, Plus, Filter, MoreVertical, Mail, Phone, Calendar, MapPin, Eye, Edit, Trash2, BarChart3, PieChart, Menu, X } from 'lucide-react';
 
 export default function OperatorDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const stats = [
     { label: 'Total Revenue', value: '₹12,45,000', trend: '+14%', icon: <IndianRupee className="w-6 h-6 text-indigo-600" /> },
@@ -34,15 +35,39 @@ export default function OperatorDashboard() {
   ];
 
   return (
-    <div className="bg-slate-50 min-h-screen flex flex-col md:flex-row">
+    <div className="bg-slate-50 flex flex-col md:flex-row min-h-[calc(100vh-64px)] relative">
       
+      {/* Mobile Header */}
+      <div className="md:hidden bg-indigo-950 text-white p-4 flex items-center justify-between sticky top-16 z-30 shadow-md">
+        <div className="flex items-center gap-2">
+          <Sparkles className="w-5 h-5 text-orange-500" />
+          <span className="font-bold text-lg">Operator Panel</span>
+        </div>
+        <button onClick={() => setIsMobileMenuOpen(true)} className="text-indigo-200 hover:text-white">
+          <Menu className="w-6 h-6" />
+        </button>
+      </div>
+
+      {/* Mobile Overlay */}
+      {isMobileMenuOpen && (
+        <div 
+          className="fixed inset-0 bg-slate-900/60 z-40 md:hidden backdrop-blur-sm"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-indigo-950 text-slate-300 flex flex-col shrink-0 sticky top-0 h-screen">
-        <div className="p-6 border-b border-indigo-900">
-          <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-            <Sparkles className="w-6 h-6 text-orange-500" /> Operator
-          </h2>
-          <p className="text-xs text-indigo-400 mt-1">Himalayan Adventures</p>
+      <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-indigo-950 text-slate-300 flex flex-col transform transition-transform duration-300 ease-in-out md:relative md:translate-x-0 ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} md:sticky md:top-16 md:h-[calc(100vh-64px)] shrink-0`}>
+        <div className="p-6 border-b border-indigo-900 flex justify-between items-center">
+          <div>
+            <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+              <Sparkles className="w-6 h-6 text-orange-500" /> Operator
+            </h2>
+            <p className="text-xs text-indigo-400 mt-1">Himalayan Adventures</p>
+          </div>
+          <button onClick={() => setIsMobileMenuOpen(false)} className="md:hidden text-indigo-200 hover:text-white">
+            <X className="w-6 h-6" />
+          </button>
         </div>
         
         <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
@@ -55,7 +80,10 @@ export default function OperatorDashboard() {
           ].map((item) => (
             <button
               key={item.id}
-              onClick={() => setActiveTab(item.id)}
+              onClick={() => {
+                setActiveTab(item.id);
+                setIsMobileMenuOpen(false);
+              }}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                 activeTab === item.id 
                   ? 'bg-indigo-900 text-white' 
@@ -70,25 +98,25 @@ export default function OperatorDashboard() {
         
         <div className="p-4 border-t border-indigo-900">
           <div className="bg-indigo-900/50 rounded-xl p-4 flex items-center gap-3">
-            <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold">
+            <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold shrink-0">
               HA
             </div>
-            <div>
-              <p className="text-sm font-semibold text-white">Admin User</p>
-              <p className="text-xs text-indigo-300">Pro Plan</p>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-white truncate">Admin User</p>
+              <p className="text-xs text-indigo-300 truncate">Pro Plan</p>
             </div>
           </div>
         </div>
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-6 md:p-8 overflow-y-auto">
+      <main className="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto w-full">
         
         {/* Header */}
-        <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <header className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-8">
           <div>
             <h1 className="text-2xl font-bold text-slate-900 capitalize">{activeTab.replace('-', ' ')}</h1>
-            <p className="text-slate-500 text-sm">
+            <p className="text-slate-500 text-sm mt-1">
               {activeTab === 'overview' && "Welcome back! Here's what's happening today."}
               {activeTab === 'tours' && "Manage your tour listings and packages."}
               {activeTab === 'leads' && "Track and manage your potential customers."}
@@ -97,12 +125,12 @@ export default function OperatorDashboard() {
             </p>
           </div>
           
-          <div className="flex items-center gap-4">
-            <div className="relative">
+          <div className="flex items-center gap-3 w-full lg:w-auto">
+            <div className="relative flex-1 lg:w-64">
               <Search className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input type="text" placeholder="Search..." className="pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 outline-none w-64" />
+              <input type="text" placeholder="Search..." className="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
             </div>
-            <button className="relative p-2 bg-white border border-slate-200 rounded-lg text-slate-600 hover:text-indigo-600">
+            <button className="relative p-2 bg-white border border-slate-200 rounded-lg text-slate-600 hover:text-indigo-600 shrink-0">
               <Bell className="w-5 h-5" />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-orange-500 rounded-full"></span>
             </button>

@@ -42,8 +42,8 @@ export default function UserDashboard() {
           
           {/* Sidebar */}
           <aside className="md:w-64 shrink-0">
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden sticky top-24">
-              <div className="p-6 text-center border-b border-slate-100">
+            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden md:sticky md:top-24">
+              <div className="p-6 text-center border-b border-slate-100 hidden md:block">
                 <div className="w-20 h-20 mx-auto bg-indigo-100 rounded-full flex items-center justify-center mb-4 border-4 border-white shadow-sm">
                   <User className="w-10 h-10 text-indigo-600" />
                 </div>
@@ -51,12 +51,12 @@ export default function UserDashboard() {
                 <p className="text-sm text-slate-500">rahul.s@example.com</p>
               </div>
               
-              <nav className="p-4 space-y-1">
+              <nav className="p-2 md:p-4 flex flex-row md:flex-col gap-2 overflow-x-auto hide-scrollbar">
                 {tabs.map((tab) => (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                    className={`flex items-center gap-2 md:gap-3 px-4 py-2.5 md:py-3 rounded-xl text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                       activeTab === tab.id 
                         ? 'bg-indigo-50 text-indigo-700' 
                         : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
@@ -66,7 +66,7 @@ export default function UserDashboard() {
                     {tab.label}
                   </button>
                 ))}
-                <div className="pt-4 mt-4 border-t border-slate-100">
+                <div className="hidden md:block pt-4 mt-4 border-t border-slate-100">
                   <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 transition-colors">
                     <LogOut className="w-5 h-5" />
                     Log Out
