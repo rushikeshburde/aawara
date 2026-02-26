@@ -1,16 +1,15 @@
 import { Link } from 'react-router-dom';
-import { Compass, Mail, Lock, User, Sparkles } from 'lucide-react';
+import { Mail, Lock, User, Sparkles } from 'lucide-react';
+import Logo from '../components/Logo';
 
 export default function Signup() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center">
-          <div className="bg-indigo-900 text-white p-2 rounded-xl">
-            <Compass className="w-8 h-8" />
-          </div>
+          <Logo className="w-48 h-auto" />
         </div>
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-slate-900">
+        <h2 className="mt-2 text-center text-3xl font-extrabold text-slate-900">
           Create your account
         </h2>
         <p className="mt-2 text-center text-sm text-slate-600">

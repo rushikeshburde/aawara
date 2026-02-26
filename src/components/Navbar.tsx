@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Menu, X, User, Compass, MapPin } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import Logo from './Logo';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,11 +12,8 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           <div className="flex items-center">
-            <Link to="/" className="flex items-center gap-2">
-              <div className="bg-indigo-900 text-white p-1.5 rounded-lg">
-                <Compass className="w-6 h-6" />
-              </div>
-              <span className="font-bold text-2xl text-indigo-950 tracking-tight">Aawara</span>
+            <Link to="/" className="flex items-center">
+              <Logo className="w-32 h-auto" />
             </Link>
           </div>
           

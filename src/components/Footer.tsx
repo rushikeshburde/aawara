@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Compass, Twitter, Instagram, Facebook, Mail } from 'lucide-react';
+import { Twitter, Instagram, Facebook, Mail } from 'lucide-react';
+import Logo from './Logo';
 
 export default function Footer() {
   return (
@@ -7,11 +8,10 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-2 text-white">
-              <Compass className="w-6 h-6 text-orange-500" />
-              <span className="font-bold text-2xl tracking-tight">Aawara</span>
+            <Link to="/" className="flex items-center">
+              <Logo className="w-32 h-auto" variant="light" />
             </Link>
-            <p className="text-sm text-indigo-200">
+            <p className="text-sm text-indigo-200 mt-2">
               India's First AI-Powered Tour Marketplace. Discover, plan, and book your next adventure in minutes.
             </p>
             <div className="flex space-x-4 pt-2">
